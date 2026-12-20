@@ -32,6 +32,10 @@ from nltk.tokenize import word_tokenize
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
+nltk.download("stopwords", quiet=True)
+nltk.download("wordnet", quiet=True)
+nltk.download("punkt_tab", quiet=True)
+
 # Keep important negative words
 stop_words = set(stopwords.words("english")) - {"no", "not", "nor"}
 
