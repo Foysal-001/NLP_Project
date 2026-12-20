@@ -88,6 +88,15 @@ simple_rnn = load_model(
 bi_simple_rnn = load_model(
     BASE_DIR / "models" / "BiSimpleRNN" / "bisimple_rnn_config_4.keras"
 )
+# Load LSTM
+lstm_model = load_model(
+    BASE_DIR / "models" / "LSTM" / "lstm_model.keras"
+)
+
+# Load BiLSTM
+bi_lstm_model = load_model(
+    BASE_DIR / "models" / "BiLSTM" / "bilstm_model.keras"
+)
 
 print("All models loaded successfully!")
 
@@ -110,6 +119,15 @@ def predict_tweet(tweet, model_name):
         X = pad_sequences(sequence, maxlen=MAX_LEN, padding="post")
         probabilities = bi_simple_rnn.predict(X, verbose=0)[0]
 
+    elif model_name == "LSTM":
+        sequence = tokenizer.texts_to_sequences([cleaned])
+        X = pad_sequences(sequence, maxlen=MAX_LEN, padding="post")
+        probabilities = lstm_model.predict(X, verbose=0)[0]
+
+    elif model_name == "BiLSTM":
+        sequence = tokenizer.texts_to_sequences([cleaned])
+        X = pad_sequences(sequence, maxlen=MAX_LEN, padding="post")
+        probabilities = bi_lstm_model.predict(X, verbose=0)[0]
     else:
         raise ValueError("Invalid model name")
 

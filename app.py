@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 from prediction_utils import predict_tweet
@@ -17,7 +18,13 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background-color: #F4F7FA;
+    background: #F3F6FA;
+}
+
+.block-container {
+    max-width: 1180px;
+    padding-top: 2.2rem;
+    padding-bottom: 3rem;
 }
 
 h1, h2, h3 {
@@ -25,14 +32,8 @@ h1, h2, h3 {
     color: #142B42;
 }
 
-.block-container {
-    padding-top: 2.5rem;
-    padding-bottom: 3rem;
-    max-width: 1200px;
-}
-
 [data-testid="stSidebar"] {
-    background-color: #11263D;
+    background: linear-gradient(180deg, #10263D 0%, #183B50 100%);
 }
 
 [data-testid="stSidebar"] * {
@@ -41,52 +42,104 @@ h1, h2, h3 {
 
 [data-testid="stSidebar"] .stRadio label {
     color: #E2EAF2;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .hero {
-    background: linear-gradient(120deg, #11263D, #1B455A);
-    padding: 38px;
-    border-radius: 18px;
-    margin-bottom: 30px;
-    color: white;
+    background: linear-gradient(120deg, #10263D 0%, #1B455A 65%, #176B70 100%);
+    padding: 42px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    box-shadow: 0 12px 30px rgba(16, 38, 61, 0.12);
+}
+
+.hero-tag {
+    color: #5EEAD4;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 14px;
 }
 
 .hero h1 {
-    color: white;
-    font-size: 38px;
+    color: #FFFFFF;
+    font-size: 40px;
     font-weight: 800;
-    margin-bottom: 10px;
+    margin: 0 0 12px 0;
 }
 
 .hero p {
-    color: #D5E4EC;
+    color: #D6E5ED;
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.8;
+    max-width: 700px;
+    margin-bottom: 0;
 }
 
-.section-label {
+.section-tag {
     color: #0D9488;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
-    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.intro-text {
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+div[data-testid="stTextArea"] textarea {
+    background: #FFFFFF;
+    border: 1px solid #D8E2EB;
+    border-radius: 12px;
+    color: #142B42;
+    font-size: 15px;
+    padding: 15px;
+}
+
+div[data-testid="stTextArea"] textarea:focus {
+    border-color: #0D9488;
+    box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.12);
+}
+
+div[data-testid="stSelectbox"] > div {
+    border-radius: 10px;
+}
+
+.stButton > button {
+    background: linear-gradient(100deg, #0D9488, #0F766E);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    min-height: 48px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: #115E59;
+    color: white;
+    border: none;
 }
 
 .result-card {
-    background: white;
+    background: #FFFFFF;
     border: 1px solid #E1E9EF;
     border-radius: 16px;
     padding: 24px;
     min-height: 145px;
-    box-shadow: 0 4px 15px rgba(20, 43, 66, 0.04);
+    box-shadow: 0 5px 18px rgba(20, 43, 66, 0.045);
 }
 
 .result-label {
     color: #64748B;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
 }
 
 .result-value {
@@ -97,33 +150,28 @@ h1, h2, h3 {
     overflow-wrap: anywhere;
 }
 
-.stButton > button {
-    background: #0D9488;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 10px 25px;
-    font-weight: 700;
-    min-height: 45px;
+.result-heading {
+    font-family: 'Manrope', sans-serif;
+    color: #142B42;
+    font-size: 23px;
+    font-weight: 800;
 }
 
-.stButton > button:hover {
-    background: #0F766E;
-    color: white;
-    border: none;
+.result-caption {
+    color: #64748B;
+    font-size: 13px;
 }
 
-div[data-testid="stTextArea"] textarea {
-    border-radius: 10px;
-    border: 1px solid #D5E0E8;
-}
-
-div[data-testid="stSelectbox"] > div {
-    border-radius: 9px;
+[data-testid="stExpander"] {
+    background: #FFFFFF;
+    border: 1px solid #E1E9EF;
+    border-radius: 12px;
 }
 
 hr {
     border-color: #E1E9EF;
+    margin-top: 28px;
+    margin-bottom: 28px;
 }
 
 .footer {
@@ -141,18 +189,29 @@ with st.sidebar:
     st.caption("DISASTER INFORMATION CLASSIFICATION")
     st.divider()
 
+    st.markdown("### Navigation")
+
     page = st.radio(
         "NAVIGATION",
         ["Tweet Classification"],
-        label_visibility="visible"
+        label_visibility="collapsed"
     )
 
     st.divider()
 
     st.markdown(
-        "<p style='font-size:12px;color:#AFC3D3;'>"
-        "An NLP-based humanitarian information classification system."
-        "</p>",
+        """
+        <div style="padding: 8px 2px;">
+            <p style="font-size:12px;color:#5EEAD4;font-weight:700;letter-spacing:1px;">
+                ABOUT THE PROJECT
+            </p>
+            <p style="font-size:13px;color:#C5D5E1;line-height:1.8;">
+                An NLP-based humanitarian information classification
+                system designed to identify useful information
+                from disaster-related tweets.
+            </p>
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
@@ -161,7 +220,7 @@ if page == "Tweet Classification":
 
     st.markdown("""
     <div class="hero">
-        <div class="section-label">HUMANITARIAN INFORMATION ANALYSIS</div>
+        <div class="hero-tag">HUMANITARIAN INFORMATION ANALYSIS</div>
         <h1>Understand the Message.</h1>
         <p>
             Analyze disaster-related tweets using Natural Language Processing
@@ -170,43 +229,57 @@ if page == "Tweet Classification":
     </div>
     """, unsafe_allow_html=True)
 
+    st.markdown('<div class="section-tag">CLASSIFICATION WORKSPACE</div>', unsafe_allow_html=True)
     st.markdown("## Tweet Classification")
-    st.write(
-        "Enter a tweet below and select a trained model to classify its content."
+    st.markdown(
+        '<div class="intro-text">Enter a disaster-related tweet and choose a trained machine learning model.</div>',
+        unsafe_allow_html=True
     )
 
     tweet = st.text_area(
         "Tweet text",
         placeholder="Example: Flood victims urgently need food and clean water...",
-        height=150
+        height=160
     )
 
-    model = st.selectbox(
-        "Select classification model",
-        [
-            "Logistic Regression",
-            "SimpleRNN",
-            "Bidirectional SimpleRNN"
-        ]
-    )
+    col1, col2 = st.columns([1, 1])
 
-    if st.button("🚀 Analyze Tweet", type="primary", use_container_width=True):
+    with col1:
+        model = st.selectbox(
+            "Select classification model",
+            [
+                "Logistic Regression",
+                "SimpleRNN",
+                "Bidirectional SimpleRNN",
+                "LSTM",
+                "BiLSTM"
+            ]
+        )
+
+    with col2:
+        st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
+        
+
+    if st.button("🚀  Analyze Tweet", type="primary", use_container_width=True):
 
         if tweet.strip():
 
             try:
                 with st.spinner("Analyzing tweet..."):
 
-                    predicted_class, confidence, class_probabilities = predict_tweet(tweet, model)
+                    predicted_class, confidence, class_probabilities = predict_tweet(
+                        tweet, model
+                    )
 
                 st.divider()
 
                 st.markdown(
-                    '<div class="section-label">ANALYSIS RESULT</div>',
+                    '<div class="section-tag">ANALYSIS RESULT</div>',
                     unsafe_allow_html=True
                 )
 
-                st.markdown("## Classification Complete")
+                st.markdown('<div class="result-heading">Classification Complete</div>', unsafe_allow_html=True)
+                st.write("")
 
                 col1, col2 = st.columns(2)
 
@@ -238,14 +311,23 @@ if page == "Tweet Classification":
                 }).sort_values("Probability (%)", ascending=False)
 
                 st.markdown("### Probability Distribution")
-                st.write("Probability assigned to each humanitarian category:")
-                st.bar_chart(probability_df)
+                st.markdown(
+                    '<div class="result-caption">Probability assigned to each humanitarian category.</div>',
+                    unsafe_allow_html=True
+                )
+
+                st.bar_chart(
+                    probability_df,
+                    horizontal=True
+                )
 
                 with st.expander("View analysis details"):
                     st.write("**Original tweet:**")
                     st.write(tweet)
                     st.write("**Classification model:**")
                     st.write(model)
+                    st.write("**Predicted category:**")
+                    st.write(predicted_class.replace("_", " ").title())
 
             except Exception as e:
                 st.error(f"Prediction error: {e}")
@@ -257,5 +339,3 @@ if page == "Tweet Classification":
         '<div class="footer">HumAID | Disaster Tweet Classification System</div>',
         unsafe_allow_html=True
     )
-
-
