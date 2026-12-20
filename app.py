@@ -1,7 +1,28 @@
-
 import streamlit as st
-import pandas as pd
-from prediction_utils import predict_tweet
+import sys
+import subprocess
+
+st.title("Deployment Diagnostics")
+
+st.write("Python:", sys.version)
+st.write("Executable:", sys.executable)
+
+result = subprocess.run(
+    [sys.executable, "-m", "pip", "show", "joblib"],
+    capture_output=True,
+    text=True
+)
+
+st.code(result.stdout)
+st.code(result.stderr)
+
+try:
+    import joblib
+    st.success(f"Joblib imported: {joblib.__version__}")
+except Exception as e:
+    st.exception(e)
+
+st.stop()
 
 st.set_page_config(
     page_title="HumAID | Disaster Tweet Classifier",
