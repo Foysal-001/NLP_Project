@@ -1,291 +1,304 @@
 # HumAID – Disaster Tweet Classification System
 
-## 1. Project Overview
+A Natural Language Processing (NLP) application that classifies disaster-related tweets into 10 humanitarian information categories using Machine Learning and Deep Learning models.
 
-HumAID is an NLP-based disaster tweet classification system. It uses Machine Learning and Deep Learning models to classify disaster-related tweets into 10 humanitarian categories.
+## Live Application
 
-The project uses the **HumAID dataset** and aims to identify useful information from social media posts during disasters, such as urgent needs, rescue activities, infrastructure damage, and missing people.
+**Try the application:** https://nlpproject-g4rp7mywqyg3xepuzftiqy.streamlit.app/
 
-## Getting the Training Code from Google Colab
+The application allows users to enter a disaster-related tweet, select a trained classification model, and view the predicted humanitarian category with its confidence score and probability distribution.
 
-The machine learning and deep learning models were developed and trained using **Google Colab**.
+## Project Overview
 
-The training process was performed in a Colab notebook, where the following tasks were completed:
+During natural disasters, people use social media to share urgent needs, report damage, request help, and communicate rescue information.
 
-1. Loaded the HumAID dataset from Hugging Face.
-2. Performed text preprocessing and prepared the training, validation, and test datasets.
-3. Trained the Logistic Regression, SimpleRNN, and Bidirectional SimpleRNN models using different configurations.
-4. Evaluated the models using validation and test performance.
-5. Saved the trained models and preprocessing objects as files.
+HumAID aims to identify useful humanitarian information from these posts through automatic text classification.
 
-After training, the required files were downloaded from Google Colab to the local computer and organized into the project folders.
+This project uses the **HumAID dataset** from QCRI and implements five classification models to categorize disaster-related tweets.
 
-The downloaded files included:
+**Dataset:** [QCRI/HumAID-all on Hugging Face](https://huggingface.co/datasets/QCRI/HumAID-all)
 
-- **Trained models:** Logistic Regression (`.pkl`) and SimpleRNN/Bidirectional SimpleRNN (`.keras`) files.
-- **Preprocessing objects:** Tokenizer, Label Encoder, and TF-IDF Vectorizer (`.pkl`) files.
+## Humanitarian Categories
 
-These files were then placed inside the appropriate folders in the `HumAID_UI` project. This allowed the Streamlit application to load the already-trained models and make predictions without training them again.
+The system classifies tweets into the following 10 categories:
 
+| No. | Category |
+|---|---|
+| 1 | Caution and Advice |
+| 2 | Displaced People and Evacuations |
+| 3 | Infrastructure and Utility Damage |
+| 4 | Injured or Dead People |
+| 5 | Missing or Found People |
+| 6 | Not Humanitarian |
+| 7 | Other Relevant Information |
+| 8 | Requests or Urgent Needs |
+| 9 | Rescue, Volunteering or Donation Effort |
+| 10 | Sympathy and Support |
 
-## 2. Project Structure
+## Models Implemented
 
-```text
-HumAID_UI/
-│
-├── app.py
-│
-├── prediction_utils.py
-│
-├── test_prediction.py
-│
-├── check_model.py
-│
-├── models/
-│   ├── LogisticRegression/
-│   │   └── logistic_regression.pkl
-│   │
-│   ├── SimpleRNN/
-│   │   ├── simple_rnn_config_1.keras
-│   │   ├── simple_rnn_config_2.keras
-│   │   ├── simple_rnn_config_3.keras
-│   │   ├── simple_rnn_config_4.keras
-│   │   ├── simple_rnn_config_5.keras
-│   │   └── simple_rnn_config_6.keras
-│   │
-│   └── BiSimpleRNN/
-│       ├── bisimple_rnn_config_1.keras
-│       ├── bisimple_rnn_config_2.keras
-│       ├── bisimple_rnn_config_3.keras
-│       ├── bisimple_rnn_config_4.keras
-│       ├── bisimple_rnn_config_5.keras
-│       └── bisimple_rnn_config_6.keras
-│
-└── Preprocessing/
-    ├── tokenizer.pkl
-    ├── label_encoder.pkl
-    └── tfidf_vectorizer.pkl
-```
+The application provides five trained models:
 
-## 3. Explanation of Python Files
+| Model | Type |
+|---|---|
+| Logistic Regression | Traditional Machine Learning |
+| SimpleRNN | Deep Learning |
+| Bidirectional SimpleRNN | Deep Learning |
+| LSTM | Deep Learning |
+| BiLSTM | Deep Learning |
 
-### A. app.py – Streamlit Application
+### Machine Learning
 
-This is the main application file.
+**Logistic Regression**
 
-It creates the user interface using Streamlit and contains three pages:
+- Uses TF-IDF features.
+- Supports unigrams and bigrams.
+- Uses a maximum of 5,000 features.
+- Predicts the humanitarian category from the processed tweet.
 
-1. **Home:** Introduces the HumAID project, its objectives, and the models used.
-2. **Tweet Classification:** Allows users to enter a disaster-related tweet, select a model, and view the predicted humanitarian category and confidence score.
-3. **Model Performance:** Intended to display model performance comparisons, metrics, and charts.
+### Deep Learning
 
-The Tweet Classification page is connected to the prediction function in `prediction_utils.py`.
+**SimpleRNN, Bidirectional SimpleRNN, LSTM and BiLSTM**
 
-### B. prediction_utils.py – Preprocessing and Prediction
+- Use tokenized tweet sequences.
+- Use a vocabulary limit of 10,000 words.
+- Use a maximum sequence length of 43.
+- Use trainable embedding layers.
+- Produce probability scores for the 10 categories.
 
-This file contains the functions and resources required to process tweets and generate predictions.
+## Text Preprocessing
 
-It has three main responsibilities:
+The project applies different preprocessing approaches for traditional Machine Learning and Deep Learning models.
 
-**1. Tweet Cleaning**
+### Common Tweet Cleaning
 
-The `clean_tweet()` function:
 - Converts text to lowercase.
 - Removes URLs and user mentions.
 - Removes the RT marker.
-- Removes unnecessary spaces.
-- Removes the # symbol while keeping hashtag words.
+- Removes unnecessary whitespace.
+- Removes the hashtag symbol while preserving hashtag words.
 
-**2. ML Text Preprocessing**
+### Machine Learning Preprocessing
 
-The `preprocess_ml()` function:
-- Expands contractions such as can't and won't.
-- Removes selected stopwords while preserving important negative words.
-- Tokenizes words.
+- Expands contractions.
+- Removes selected stopwords.
+- Preserves important negative words such as "no", "not", and "nor".
+- Tokenizes the text.
 - Applies lemmatization.
+- Converts the processed text into TF-IDF features.
 
-**3. Model Loading and Prediction**
+### Deep Learning Preprocessing
 
-The file loads:
-- Logistic Regression model.
-- SimpleRNN model (Configuration 6).
-- Bidirectional SimpleRNN model (Configuration 4).
-- TF-IDF vectorizer.
-- Tokenizer.
-- Label Encoder.
+- Converts tweets into numerical sequences using a saved tokenizer.
+- Applies padding to maintain a fixed sequence length of 43.
+- Uses the same tokenizer and label encoder that were saved during model development.
 
-It also contains:
+## Application Features
 
-`predict_tweet(tweet, model_name)`
+The Streamlit application includes:
 
-This function accepts a tweet and a selected model name. It applies the appropriate preprocessing, generates a prediction, identifies the predicted category, and returns the confidence score.
+- **Tweet Input:** Enter a disaster-related tweet for classification.
+- **Model Selection:** Choose one of the five available models.
+- **Category Prediction:** View the predicted humanitarian category.
+- **Confidence Score:** View the model's confidence in its prediction.
+- **Probability Distribution:** Compare the predicted probabilities across all 10 categories.
+- **Analysis Details:** Review the original tweet and selected model.
 
-### C. test_prediction.py – Prediction Testing
-
-This file is used to test whether the saved models and preprocessing files work correctly in the local VS Code environment.
-
-It tests:
-- Loading the Logistic Regression model.
-- Loading the SimpleRNN model.
-- Loading the Bidirectional SimpleRNN model.
-- Loading the tokenizer, TF-IDF vectorizer, and label encoder.
-- Cleaning and preprocessing a sample tweet.
-- Generating predictions using the individual models.
-- Testing the common `predict_tweet()` function.
-
-A sample tweet used for testing:
-
-"Flood victims urgently need food and clean water"
-
-All three models successfully predicted:
-
-`requests_or_urgent_needs`
-
-The common prediction function also successfully returned confidence scores.
-
-### D. check_model.py – Model Loading Verification
-
-This file was initially created to check whether the saved Logistic Regression model could be loaded successfully in VS Code.
-
-It verifies:
-- Whether the model file exists at the expected location.
-- Whether Joblib can load the model.
-- The model type.
-- The number of output classes.
-
-Successful output:
+## How the Application Works
 
 ```text
-Logistic Regression loaded successfully!
-Model type: LogisticRegression
-Number of classes: 10
-```
-
-This is a basic verification script, not part of the main Streamlit application.
-
-## 4. Explanation of Saved Preprocessing Files
-
-The `Preprocessing` folder contains three important files.
-
-| File | Purpose |
-|---|---|
-| tokenizer.pkl | Converts cleaned tweets into numerical word sequences for RNN models. |
-| label_encoder.pkl | Converts numerical class predictions back into humanitarian category names. |
-| tfidf_vectorizer.pkl | Converts preprocessed text into TF-IDF features for Logistic Regression. |
-
-These files were saved from the original model-training environment and reused locally to maintain consistency between training and prediction.
-
-## 5. Explanation of Saved Models
-
-The `models` folder contains the trained models.
-
-### Logistic Regression
-- Saved as a `.pkl` file.
-- Loaded using Joblib.
-- Uses the TF-IDF vectorizer to transform tweet text before prediction.
-
-### SimpleRNN
-- Six trained configurations are saved.
-- Each model is saved in `.keras` format.
-- Configuration 6 is currently used in the application.
-
-### Bidirectional SimpleRNN
-- Six trained configurations are saved.
-- Each model is saved in `.keras` format.
-- Configuration 4 is currently used in the application.
-
-The selected configurations were chosen based on validation performance during model experiments.
-
-## 6. How the Application Works
-
-The overall prediction workflow:
-
-```text
-          User enters a tweet
-                  |
-                  v
-          Selects a model
-                  |
-                  v
+             User Input
+                 |
+                 v
+          Select a Model
+                 |
+                 v
              app.py
-                  |
-                  v
+                 |
+                 v
        prediction_utils.py
-                  |
-          +-------+-------+
-          |               |
-          v               v
-    Clean the tweet   Select preprocessing
-                          |
-               +----------+----------+
-               |          |          |
-               v          v          v
-          Logistic     SimpleRNN   BiSimpleRNN
-          Regression
-               |          |          |
-               +----------+----------+
-                          |
-                          v
-                 Generate prediction
-                          |
-                          v
-                 Identify category
-                          |
-                          v
-                Calculate confidence
-                          |
-                          v
-                 Display in Streamlit
+                 |
+                 v
+          Clean the Tweet
+                 |
+                 v
+       Model-specific Processing
+                 |
+          +------+------+
+          |             |
+          v             v
+     TF-IDF          Tokenization
+          |             |
+          v             v
+  Logistic Regression  RNN / LSTM Models
+          |             |
+          +------+------+
+                 |
+                 v
+       Generate Probabilities
+                 |
+                 v
+        Predict Category
+                 |
+                 v
+       Calculate Confidence
+                 |
+                 v
+        Display in Streamlit
 ```
 
-## 7. How to Run the Application
+## Project Structure
 
-### Requirements
+```text
+NLP_Project/
+│
+├── app.py
+├── prediction_utils.py
+├── requirements.txt
+├── README.md
+│
+├── Preprocessing/
+│   ├── tokenizer.pkl
+│   ├── label_encoder.pkl
+│   └── tfidf_vectorizer.pkl
+│
+└── models/
+    ├── LogisticRegression/
+    │   └── logistic_regression.pkl
+    │
+    ├── SimpleRNN/
+    │   └── simple_rnn_config_6.keras
+    │
+    ├── BiSimpleRNN/
+    │   └── bisimple_rnn_config_4.keras
+    │
+    ├── LSTM/
+    │   └── lstm_model.keras
+    │
+    └── BiLSTM/
+        └── bilstm_model.keras
+```
 
-Install the required libraries if they are not already installed:
+## Main Python Files
+
+### `app.py`
+
+Contains the Streamlit user interface. It handles tweet input, model selection, prediction results, confidence scores, and probability visualizations.
+
+### `prediction_utils.py`
+
+Contains the preprocessing and prediction functions.
+
+Its main responsibilities include:
+
+- Cleaning tweet text.
+- Applying Machine Learning preprocessing.
+- Loading saved preprocessing objects.
+- Loading trained classification models.
+- Generating predictions through `predict_tweet()`.
+
+### `requirements.txt`
+
+Contains the Python dependencies required to run the application.
+
+## Technologies Used
+
+- Python
+- TensorFlow / Keras
+- Scikit-learn
+- NLTK
+- NumPy
+- Pandas
+- Joblib
+- Streamlit
+- Google Colab
+- Git and GitHub
+
+## Model Training
+
+The model development and training experiments were performed using Google Colab.
+
+The training workflow included:
+
+1. Loading the HumAID dataset.
+2. Cleaning and preprocessing the tweets.
+3. Preparing the training, validation, and test datasets.
+4. Extracting TF-IDF features for traditional Machine Learning.
+5. Preparing tokenized sequences for Deep Learning.
+6. Training and evaluating the classification models.
+7. Saving trained models and preprocessing objects.
+8. Integrating the saved models into the Streamlit application.
+
+The saved models and preprocessing objects are reused by the application. Model training is not performed when a user opens the deployed application.
+
+## Installation and Local Setup
+
+### 1. Clone the repository
 
 ```bash
-python -m pip install streamlit tensorflow scikit-learn joblib nltk
+git clone https://github.com/Foysal-001/NLP_Project
 ```
 
-The NLTK resources required by preprocessing must also be available locally.
-
-### Run the application
-
-Open the VS Code terminal inside the `HumAID_UI` folder and execute:
+### 2. Navigate to the project directory
 
 ```bash
-python -m streamlit run app.py
+cd NLP_Project
 ```
 
-Streamlit will launch the application in a browser.
+### 3. Create a virtual environment
 
-## 8. Current Project Progress
+```bash
+python -m venv venv
+```
 
-| Component | Status |
-|---|---|
-| Dataset preprocessing | Completed |
-| Logistic Regression training | Completed |
-| SimpleRNN training | Completed |
-| Bidirectional SimpleRNN training | Completed |
-| Saving trained models | Completed |
-| Saving preprocessing objects | Completed |
-| Local model loading verification | Completed |
-| Common prediction function | Completed |
-| Streamlit three-page layout | Created |
-| Streamlit model integration | Implemented; testing in progress |
-| Model Performance dashboard | Pending |
-| UI/UX improvements | In progress |
+Activate it on Windows:
 
-## 9. Future Improvements
+```powershell
+venv\Scripts\activate
+```
 
-- Add actual test performance metrics for all trained models.
-- Create comparison charts for Accuracy, Precision, Recall, and F1-score.
-- Improve the Streamlit interface and user experience.
-- Optimize model loading and prediction speed.
-- Consider adding GRU and BERT if their training experiments and saved models become available.
+### 4. Install dependencies
 
+```bash
+pip install -r requirements.txt
+```
+
+Use Python 3.12 for the deployment-compatible environment.
+
+### 5. Run the application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your default browser.
+
+## Deployment
+
+The application is deployed using **Streamlit Community Cloud**.
+
+- **Repository:** https://github.com/Foysal-001/NLP_Project
+- **Branch:** `main`
+- **Main file:** `app.py`
+- **Live application:** https://nlpproject-g4rp7mywqyg3xepuzftiqy.streamlit.app/
+
+## Limitations
+
+- Predictions depend on the patterns learned from the training dataset.
+- Tweets containing unfamiliar words, abbreviations, or ambiguous information may be difficult to classify correctly.
+- Prediction confidence is a model output and should not be interpreted as a guarantee of correctness.
+- The application is an academic NLP project and should not replace professional emergency-response systems.
+
+## Future Improvements
+
+- Optimize model loading and memory usage.
+- Improve prediction speed.
+- Evaluate additional architectures and configurations.
+- Explore transformer-based models such as BERT and RoBERTa.
+- Improve classification performance on difficult and underrepresented categories.
 
 ---
 
-**Note:** `app.py`, `prediction_utils.py`, `test_prediction.py`, and `check_model.py` serve different purposes. The first two are used by the application, while the last two are development and verification scripts.
+**HumAID – Disaster Tweet Classification System**
+
+An academic NLP project focused on extracting useful humanitarian information from disaster-related social media posts.
